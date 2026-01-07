@@ -19,6 +19,11 @@ def load_artifacts() -> None:
     model.load()
 
 
+@app.get("/")
+def health_check() -> dict:
+    return {"status": "ok"}
+
+
 @app.post("/predict")
 def predict(payload: CustomerFeatures) -> dict:
     try:
